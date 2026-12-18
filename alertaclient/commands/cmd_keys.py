@@ -86,3 +86,11 @@ def cli(obj, alert, maxage, severity, timeout):
                             timeout=timeout,
                             customer=b['customer']
                         )
+
+
+@click.command('rollup', short_help='List API keys')
+@click.pass_obj
+def rollup(obj):
+    """List API keys."""
+    client = obj['client']
+    client.http.get('/keys/rollup')
